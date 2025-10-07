@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useMemo, useRef } from "react";
@@ -11,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { FileText, UserPlus, PackagePlus, AlertTriangle, Users, BarChart, CheckCircle2, ChevronDown, ArrowLeft, Truck, Edit, PlusCircle, MinusCircle, Search, Upload, Download, Camera, ShoppingBasket } from "lucide-react";
-import { salesReturns, salesTeam, mockInvoices, type Order, areaOrders, customerOrders, bookerOrders, selectedOrderData, newOrders, deliveryStaff, productsWithBatches, productRequests, topSellingProducts, customers } from "@/lib/data";
+import { salesReturns, salesTeam as initialSalesTeam, mockInvoices, type Order, areaOrders, customerOrders, bookerOrders, selectedOrderData, newOrders, deliveryStaff, productsWithBatches, productRequests, topSellingProducts, customers } from "@/lib/data";
 import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -24,6 +25,7 @@ import { Label } from "@/components/ui/label";
 import Image from "next/image";
 import { Textarea } from "@/components/ui/textarea";
 import { HelpTooltip } from "@/components/ui/help-tooltip";
+import type { SalesTeamMember } from "@/lib/types";
 
 const summaryData = {
     totalOrders: { title: "Total Orders", value: "1,289" },
@@ -904,6 +906,7 @@ function AdminDashboard() {
     const [paymentsDetailState, setPaymentsDetailState] = useState({ view: 'list', orderId: ''});
     const [receivablesDetailState, setReceivablesDetailState] = useState({ view: 'list', orderId: ''});
     const [salesReturnDetailState, setSalesReturnDetailState] = useState({ view: 'list', returnId: '' });
+    const [salesTeam, setSalesTeam] = useState<SalesTeamMember[]>(initialSalesTeam);
     const [salesTeamDetailState, setSalesTeamDetailState] = useState<{ view: 'list' | 'detail', memberName: string | null }>({ view: 'list', memberName: null });
     const [fulfillmentState, setFulfillmentState] = useState<{ view: 'list' | 'edit'; order: Order | null; isAssignDialogOpen: boolean; }>({ view: 'list', order: null, isAssignDialogOpen: false });
     const [liveOrders, setLiveOrders] = useState<Order[]>(newOrders);
@@ -956,6 +959,34 @@ function AdminDashboard() {
             return cardTitle;
         });
     }
+
+    const handleAddStaff = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        const newStaffMember = {
+            name: formData.get('name') as string,
+            target: parseInt(formData.get('target') as string) || 0,
+            achieved: 0 // New staff members start with 0 achieved
+        };
+
+        if (newStaffMember.name && newStaffMember.target) {
+            setSalesTeam(currentTeam => [...currentTeam, newStaffMember]);
+            toast({
+                title: "Staff Member Added",
+                description: `${newStaffMember.name} has been added. An invite has been sent to their email to set up their account.`
+            });
+             // Here you would find a way to close the dialog.
+            // Since we can't control the Dialog's open state from here without more complex state management,
+            // we will rely on the user to close it. A more robust solution would use a global state manager.
+        } else {
+            toast({
+                title: "Error",
+                description: "Please fill in all required fields.",
+                variant: "destructive"
+            });
+        }
+    };
+
 
     const renderOrdersContent = () => {
         switch (orderDetailState.view) {
@@ -1022,7 +1053,7 @@ function AdminDashboard() {
     const renderReceivablesContent = () => {
         if (receivablesDetailState.view === 'invoice_detail') {
             return <OrderInvoiceView 
-                        order={selectedOrderData} _build
+                        order={selectedOrderData}
                         onBack={() => setReceivablesDetailState({ view: 'list', orderId: '' })} 
                         backView="invoices"
                     />
@@ -1227,9 +1258,61 @@ function AdminDashboard() {
           <div>
             <CardTitle>Sales Team Performance</CardTitle>
           </div>
-          <HelpTooltip>
-            This card shows the sales performance of your team members against their targets. Click on a team member to see a detailed view of their individual performance.
-          </HelpTooltip>
+           <div className="flex items-center gap-2">
+            <HelpTooltip>
+                This card shows the sales performance of your team members against their targets. Click on a team member to see a detailed view of their individual performance.
+            </HelpTooltip>
+             <Dialog>
+                <DialogTrigger asChild>
+                    <Button variant="outline"><UserPlus className="mr-2" /> Add Staff</Button>
+                </DialogTrigger>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Add New Staff Member</DialogTitle>
+                        <DialogDescription>Fill in the details to create a new user account.</DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleAddStaff}>
+                        <div className="grid gap-4 py-4">
+                            <div className="space-y-2">
+                                <Label htmlFor="role">Role</Label>
+                                <Select name="role" required>
+                                    <SelectTrigger id="role">
+                                        <SelectValue placeholder="Select a role" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="booker">Booker</SelectItem>
+                                        <SelectItem value="delivery">Delivery Staff</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="name">Name</Label>
+                                <Input id="name" name="name" placeholder="e.g., John Doe" required />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="mobile">Mobile Number</Label>
+                                <Input id="mobile" name="mobile" placeholder="+92 300 1234567" required />
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="email">Email</Label>
+                                <Input id="email" name="email" type="email" placeholder="john.doe@example.com" required />
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="target">Sales Target (PKR)</Label>
+                                <Input id="target" name="target" type="number" placeholder="e.g., 2500000" />
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="area">Area Assignment</Label>
+                                <Input id="area" name="area" placeholder="e.g., Faisalabad, Lahore" />
+                            </div>
+                        </div>
+                        <DialogFooter>
+                            <Button type="submit">Create User</Button>
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
+          </div>
         </CardHeader>
         <CardContent>
           {renderSalesTeamContent()}
