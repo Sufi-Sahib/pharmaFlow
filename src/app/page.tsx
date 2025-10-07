@@ -5,7 +5,7 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LogIn } from "lucide-react";
 import { HelpTooltip } from "@/components/ui/help-tooltip";
 
 const roles = [
@@ -27,11 +27,19 @@ export default function Home() {
         <AppHeader />
         <main className="p-4 lg:p-6">
             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Welcome to PharmaFlow</CardTitle>
-                    <CardDescription>
-                        This is a multi-role application. Select a dashboard to view.
-                    </CardDescription>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle className="font-headline">Welcome to PharmaFlow</CardTitle>
+                        <CardDescription>
+                            This is a multi-role application. Select a dashboard to view or sign in.
+                        </CardDescription>
+                    </div>
+                    <Link href="/login" passHref>
+                        <Button variant="outline">
+                            <LogIn className="mr-2" />
+                            Login / Sign Up
+                        </Button>
+                    </Link>
                 </CardHeader>
                 <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {roles.map((role) => (
