@@ -5,6 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { auditLogs } from "@/lib/data";
 import { HelpTooltip } from "@/components/ui/help-tooltip";
+import { MapPin } from "lucide-react";
 
 function AuditHistoryScreen() {
   const statusColors: { [key: string]: string } = {
@@ -38,6 +39,7 @@ function AuditHistoryScreen() {
                     <TableHead>User</TableHead>
                     <TableHead>Role</TableHead>
                     <TableHead>Action</TableHead>
+                    <TableHead>Location</TableHead>
                     <TableHead>Details</TableHead>
                     <TableHead className="text-right">Status</TableHead>
                 </TableRow>
@@ -49,6 +51,16 @@ function AuditHistoryScreen() {
                         <TableCell className="font-medium">{log.user}</TableCell>
                         <TableCell>{log.role}</TableCell>
                         <TableCell>{log.action}</TableCell>
+                        <TableCell>
+                            {log.location ? (
+                                <span className="flex items-center gap-1 text-xs">
+                                    <MapPin className="h-3 w-3" />
+                                    {log.location}
+                                </span>
+                            ) : (
+                                <span className="text-xs text-muted-foreground">N/A</span>
+                            )}
+                        </TableCell>
                         <TableCell>{log.details}</TableCell>
                         <TableCell className="text-right">
                           <Badge className={statusColors[log.status]}>{log.status}</Badge>

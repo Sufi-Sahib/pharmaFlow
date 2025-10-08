@@ -361,11 +361,11 @@ export const transactions: Transaction[] = [
 
 
 export const auditLogs: AuditLog[] = [
-    { id: '1', timestamp: '2023-10-26 10:00:00', user: 'Ali Khan', role: 'Booker', action: 'Order Placed', details: 'Order #12345 placed for Customer XYZ', status: 'Success' },
+    { id: '1', timestamp: '2023-10-26 10:00:00', user: 'Ali Khan', role: 'Booker', action: 'Order Placed', details: 'Order #12345 placed for Customer XYZ', status: 'Success', location: '31.4504, 73.1350' },
     { id: '2', timestamp: '2023-10-26 10:05:00', user: 'Fatima Ahmed', role: 'Manager', action: 'Bid Approved', details: 'Bid for Product ABC approved for Customer QRS', status: 'Success' },
-    { id: '3', timestamp: '2023-10-26 10:10:00', user: 'Zainab Mir', role: 'Delivery', action: 'Delivery Update', details: 'Delivery #6789 marked as "On the way"', status: 'Pending' },
+    { id: '3', timestamp: '2023-10-26 10:10:00', user: 'Zainab Mir', role: 'Delivery', action: 'Delivery Update', details: 'Delivery #6789 marked as "On the way"', status: 'Pending', location: '31.4504, 73.1350' },
     { id: '4', timestamp: '2023-10-26 10:15:00', user: 'Kamran', role: 'Super Admin', action: 'Distributor Added', details: 'New distributor "Pharma Solutions" added', status: 'Success' },
-    { id: '5', timestamp: '2023-10-26 10:20:00', user: 'Ali Clinic', role: 'Customer', action: 'Sales Return Request', details: 'Sales return requested for Invoice #INV-9872', status: 'Pending' },
+    { id: '5', timestamp: '2023-10-26 10:20:00', user: 'Ali Clinic', role: 'Customer', action: 'Sales Return Request', details: 'Sales return requested for Invoice #INV-9872', status: 'Pending', location: '31.4504, 73.1350' },
 ];
 
 function createComparativeMetric<T extends number | string>(current: T, previous: T) {

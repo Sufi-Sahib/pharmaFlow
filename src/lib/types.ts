@@ -143,6 +143,7 @@ export type AuditLog = {
     action: string;
     details: string;
     status: "Success" | "Failure" | "Pending";
+    location?: string;
 }
 
 type ChartDataItem = {
