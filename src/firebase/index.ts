@@ -17,14 +17,9 @@ import {
 } from 'firebase/firestore';
 
 import { firebaseConfig } from './config';
-import {
-  FirebaseProvider,
-  useFirebase,
-  useFirebaseApp,
-  useFirestore,
-  useAuth,
-} from './provider';
 import { useUser } from './auth/use-user';
+import FirebaseClientProvider, { useAuth, useFirebase, useFirebaseApp, useFirestore, FirebaseProvider } from './client-provider';
+
 
 export function initializeFirebase(
   config: Record<string, any>
@@ -73,6 +68,7 @@ export function initializeFirebase(
 }
 
 export {
+  FirebaseClientProvider,
   FirebaseProvider,
   useFirebase,
   useFirebaseApp,
