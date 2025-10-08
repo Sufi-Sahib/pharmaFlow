@@ -1,10 +1,8 @@
-
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Providers } from '@/components/layout/providers';
 import { i18n } from '../../i18n.config';
 import { getDictionary } from '@/lib/get-dictionary';
-import FirebaseClientProvider from '@/firebase/client-provider';
 
 export async function generateStaticParams() {
   return i18n.locales.map(locale => ({ lang: locale }));
@@ -53,7 +51,7 @@ export default async function RootLayout({
       </head>
       <body className="font-body antialiased">
         <Providers lang={params.lang} dictionary={dictionary}>
-          <FirebaseClientProvider>{children}</FirebaseClientProvider>
+          {children}
         </Providers>
       </body>
     </html>

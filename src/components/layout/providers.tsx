@@ -5,6 +5,7 @@ import { GeoProvider } from '@/context/geo-provider';
 import { I18nProvider } from '@/context/i18n-provider';
 import { useEffect } from 'react';
 import { PageTransitionLoader } from './page-transition-loader';
+import FirebaseClientProvider from '@/firebase/client-provider';
 
 export function Providers({
   children,
@@ -33,9 +34,11 @@ export function Providers({
   return (
     <I18nProvider dictionary={dictionary} lang={lang}>
       <GeoProvider>
-        <PageTransitionLoader />
-        {children}
-        <Toaster />
+        <FirebaseClientProvider>
+          <PageTransitionLoader />
+          {children}
+          <Toaster />
+        </FirebaseClientProvider>
       </GeoProvider>
     </I18nProvider>
   );

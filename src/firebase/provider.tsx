@@ -1,14 +1,8 @@
-// @ts-nocheck
 'use client';
 import { FirebaseApp } from 'firebase/app';
 import { Auth } from 'firebase/auth';
 import { Firestore } from 'firebase/firestore';
-import {
-  createContext,
-  useContext,
-  useMemo,
-  ReactNode,
-} from 'react';
+import { createContext, useContext, useMemo, ReactNode } from 'react';
 
 // Define the shape of the context value
 interface FirebaseContextValue {
@@ -43,9 +37,7 @@ export function FirebaseProvider({
   );
 
   return (
-    <FirebaseContext.Provider value={value}>
-      {children}
-    </FirebaseContext.Provider>
+    <FirebaseContext.Provider value={value}>{children}</FirebaseContext.Provider>
   );
 }
 
@@ -61,6 +53,8 @@ export function useFirebase() {
 export function useFirebaseApp() {
   const { app } = useFirebase();
   if (!app) {
+    // This hook should only be used in components that are guaranteed to have a Firebase app instance.
+    // The check is still useful for catching programming errors during development.
     throw new Error(
       'Firebase app is not available. Ensure you are using this hook within a FirebaseProvider.'
     );
