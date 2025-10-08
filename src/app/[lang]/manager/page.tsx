@@ -24,6 +24,8 @@ import Image from "next/image";
 import { Textarea } from "@/components/ui/textarea";
 import { HelpTooltip } from "@/components/ui/help-tooltip";
 import type { SalesTeamMember } from "@/lib/types";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 const summaryData = {
     totalOrders: { title: "Total Orders", value: "1,289" },
@@ -1348,13 +1350,16 @@ function AdminDashboard() {
 
 export default function ManagerPage() {
   return (
-    <div className="flex flex-col h-screen">
-      <AppHeader />
-      <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-        <AdminDashboard />
-      </main>
-    </div>
+    <SidebarProvider>
+      <div className="flex min-h-screen w-full">
+        <AppSidebar />
+        <SidebarInset>
+          <AppHeader />
+          <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+            <AdminDashboard />
+          </main>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 }
-
-    
