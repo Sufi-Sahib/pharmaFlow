@@ -9,7 +9,6 @@ import {
   useContext,
   useMemo,
   ReactNode,
-  useState,
 } from 'react';
 
 // Define the shape of the context value
@@ -27,9 +26,9 @@ const FirebaseContext = createContext<FirebaseContextValue | undefined>(
 // Define the props for the provider component
 interface FirebaseProviderProps {
   children: ReactNode;
-  app: FirebaseApp;
-  auth: Auth;
-  firestore: Firestore;
+  app: FirebaseApp | null;
+  auth: Auth | null;
+  firestore: Firestore | null;
 }
 
 // Create the provider component
@@ -88,53 +87,4 @@ export function useAuth() {
     );
   }
   return auth;
-}
-
-// Define the shape of the client context value
-interface FirebaseClientContextValue {
-  isFirebaseInitialized: boolean;
-  setIsFirebaseInitialized: (value: boolean) => void;
-}
-
-// Create the client context
-const FirebaseClientContext = createContext<
-  FirebaseClientContextValue | undefined
->(undefined);
-
-// Define the props for the client provider component
-interface FirebaseClientProviderProps {
-  children: ReactNode;
-}
-
-// Create the client provider component
-export function FirebaseClientProvider({
-  children,
-}: FirebaseClientProviderProps) {
-  const [isFirebaseInitialized, setIsFirebaseInitialized] =
-    useState<boolean>(false);
-
-  const value = useMemo(
-    () => ({
-      isFirebaseInitialized,
-      setIsFirebaseInitialized,
-    }),
-    [isFirebaseInitialized]
-  );
-
-  return (
-    // @ts-ignore
-    <FirebaseClientContext.Provider value={value}>
-      {children}
-    </FirebaseClientContext.Provider>
-  );
-}
-
-export function useFirebaseClient() {
-  const context = useContext(FirebaseClientContext);
-  if (context === undefined) {
-    throw new Error(
-      'useFirebaseClient must be used within a FirebaseClientProvider'
-    );
-  }
-  return context;
 }

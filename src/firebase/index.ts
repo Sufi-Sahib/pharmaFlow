@@ -19,7 +19,6 @@ import {
 import { firebaseConfig } from './config';
 import {
   FirebaseProvider,
-  FirebaseClientProvider,
   useFirebase,
   useFirebaseApp,
   useFirestore,
@@ -75,7 +74,6 @@ export function initializeFirebase(
 
 export {
   FirebaseProvider,
-  FirebaseClientProvider,
   useFirebase,
   useFirebaseApp,
   useFirestore,
