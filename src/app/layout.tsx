@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Providers } from '@/components/layout/providers';
+import { I18nProvider } from '@/context/i18n-provider';
+import { getDictionary } from '@/get-dictionary';
 import { i18n, type Locale } from '@/i18n-config';
 
-export async function generateStaticParams() {
-  return i18n.locales.map(locale => ({ lang: locale }));
-}
 
 export const metadata: Metadata = {
   title: 'PharmaFlow',
@@ -22,13 +21,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({
   children,
-  params,
 }: {
   children: React.ReactNode;
-  params: { lang: Locale };
 }) {
   return (
-    <html lang={params.lang}>
+    <html>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
