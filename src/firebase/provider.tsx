@@ -1,4 +1,3 @@
-
 // @ts-nocheck
 'use client';
 import { FirebaseApp } from 'firebase/app';

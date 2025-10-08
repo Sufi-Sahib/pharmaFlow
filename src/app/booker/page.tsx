@@ -2,8 +2,6 @@
 "use client";
 import { useState }from "react";
 import { AppHeader } from "@/components/layout/app-header";
-import { AppSidebar } from "@/components/layout/app-sidebar";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { MapPin, Search, Wifi, WifiOff, AlertTriangle, Undo2, PlusCircle, MinusCircle, LocateFixed } from "lucide-react";
@@ -282,14 +280,11 @@ function BookerSalesReturn({ goBack }: { goBack: () => void; }) {
 
 export default function BookerPage() {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <AppHeader />
-        <main className="p-4 lg:p-6">
-          <BookerHome />
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="flex flex-col h-screen">
+      <AppHeader />
+      <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+        <BookerHome />
+      </main>
+    </div>
   );
 }

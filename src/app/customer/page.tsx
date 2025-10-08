@@ -1,8 +1,6 @@
 
 "use client";
 import { AppHeader } from "@/components/layout/app-header";
-import { AppSidebar } from "@/components/layout/app-sidebar";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -582,15 +580,12 @@ function SalesReturnView() {
 
 export default function CustomerPage() {
     return (
-        <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset>
-                <AppHeader />
-                <main className="p-4 lg:p-6">
-                    <B2BPortal />
-                </main>
-            </SidebarInset>
-        </SidebarProvider>
+        <div className="flex flex-col h-screen">
+            <AppHeader />
+            <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+                <B2BPortal />
+            </main>
+        </div>
     );
 }
 

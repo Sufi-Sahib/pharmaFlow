@@ -1,7 +1,5 @@
 
 import { AppHeader } from "@/components/layout/app-header";
-import { AppSidebar } from "@/components/layout/app-sidebar";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -21,52 +19,49 @@ const roles = [
 
 export default function Home() {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <AppHeader />
-        <main className="p-4 lg:p-6">
-            <Card>
-                <CardHeader className="flex-row items-center justify-between">
-                    <div>
-                        <CardTitle className="font-headline">Welcome to PharmaFlow</CardTitle>
-                        <CardDescription>
-                            This is a multi-role application. Select a dashboard to view or sign in.
-                        </CardDescription>
-                    </div>
-                    <Link href="/login" passHref>
-                        <Button variant="outline">
-                            <LogIn className="mr-2" />
-                            Login / Sign Up
-                        </Button>
-                    </Link>
-                </CardHeader>
-                <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    {roles.map((role) => (
-                        <Card key={role.name}>
-                            <CardHeader className="flex-row items-center justify-between">
-                                <div>
-                                    <CardTitle>{role.name}</CardTitle>
-                                    <CardDescription>{role.description}</CardDescription>
-                                </div>
-                                <HelpTooltip>
-                                    Click the button to navigate to the {role.name} dashboard. This role is responsible for: {role.description}
-                                </HelpTooltip>
-                            </CardHeader>
-                            <CardContent>
-                                <Link href={role.href}>
-                                    <Button className="w-full">
-                                        <span>Go to Dashboard</span>
-                                        <ArrowRight className="ml-2" />
-                                    </Button>
-                                </Link>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </CardContent>
-            </Card>
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="flex flex-col h-screen">
+      <AppHeader />
+      <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+        <Card>
+            <CardHeader className="flex-row items-center justify-between">
+                <div>
+                    <CardTitle className="font-headline">Welcome to PharmaFlow</CardTitle>
+                    <CardDescription>
+                        This is a multi-role application. Select a dashboard to view or sign in.
+                    </CardDescription>
+                </div>
+                <Link href="/login" passHref>
+                    <Button variant="outline">
+                        <LogIn className="mr-2" />
+                        Login / Sign Up
+                    </Button>
+                </Link>
+            </CardHeader>
+            <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {roles.map((role) => (
+                    <Card key={role.name}>
+                        <CardHeader className="flex-row items-center justify-between">
+                            <div>
+                                <CardTitle>{role.name}</CardTitle>
+                                <CardDescription>{role.description}</CardDescription>
+                            </div>
+                            <HelpTooltip>
+                                Click the button to navigate to the {role.name} dashboard. This role is responsible for: {role.description}
+                            </HelpTooltip>
+                        </CardHeader>
+                        <CardContent>
+                            <Link href={role.href}>
+                                <Button className="w-full">
+                                    <span>Go to Dashboard</span>
+                                    <ArrowRight className="ml-2" />
+                                </Button>
+                            </Link>
+                        </CardContent>
+                    </Card>
+                ))}
+            </CardContent>
+        </Card>
+      </main>
+    </div>
   );
 }

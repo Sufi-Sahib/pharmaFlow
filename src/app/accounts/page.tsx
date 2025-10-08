@@ -1,7 +1,5 @@
 
 import { AppHeader } from "@/components/layout/app-header";
-import { AppSidebar } from "@/components/layout/app-sidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -118,14 +116,11 @@ function LedgerScreen() {
 
 export default function AccountsPage() {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <AppHeader />
-        <main className="p-4 lg:p-6">
-          <LedgerScreen />
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="flex flex-col h-screen">
+      <AppHeader />
+      <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+        <LedgerScreen />
+      </main>
+    </div>
   );
 }

@@ -3,8 +3,6 @@
 "use client";
 import { useState, useMemo } from "react";
 import { AppHeader } from "@/components/layout/app-header";
-import { AppSidebar } from "@/components/layout/app-sidebar";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { adminAnalyticsData, superAdminAnalyticsData, type TimeFrame } from "@/lib/data";
@@ -268,15 +266,12 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <AppHeader />
-        <main className="p-4 lg:p-6">
-          {renderDashboard()}
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+    <div className="flex flex-col h-screen">
+      <AppHeader />
+      <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+        {renderDashboard()}
+      </main>
+    </div>
   );
 }
 
