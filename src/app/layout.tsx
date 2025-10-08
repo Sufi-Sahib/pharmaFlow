@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Providers } from '@/components/layout/providers';
-import { i18n } from '../../i18n.config';
-import { getDictionary } from '@/lib/get-dictionary';
+import { i18n, type Locale } from '@/i18n-config';
 
 export async function generateStaticParams() {
   return i18n.locales.map(locale => ({ lang: locale }));
@@ -21,17 +20,15 @@ export const viewport: Viewport = {
   ],
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
   params,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-  params: { lang: string };
-}>) {
-  const dictionary = await getDictionary(params.lang as 'en' | 'ur');
-
+  params: { lang: Locale };
+}) {
   return (
-    <html lang={params.lang} dir={params.lang === 'ur' ? 'rtl' : 'ltr'}>
+    <html lang={params.lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -50,9 +47,7 @@ export default async function RootLayout({
         <link rel="apple-touch-icon" href="/icon-192x192.png"></link>
       </head>
       <body className="font-body antialiased">
-        <Providers lang={params.lang} dictionary={dictionary}>
-          {children}
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

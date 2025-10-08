@@ -2,19 +2,14 @@
 
 import { Toaster } from '@/components/ui/toaster';
 import { GeoProvider } from '@/context/geo-provider';
-import { I18nProvider } from '@/context/i18n-provider';
 import { useEffect } from 'react';
 import { PageTransitionLoader } from './page-transition-loader';
 import FirebaseClientProvider from '@/firebase/client-provider';
 
 export function Providers({
   children,
-  lang,
-  dictionary,
 }: {
   children: React.ReactNode;
-  lang: string;
-  dictionary: any;
 }) {
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -29,10 +24,7 @@ export function Providers({
     }
   }, []);
 
-  if (!dictionary) return null;
-
   return (
-    <I18nProvider dictionary={dictionary} lang={lang}>
       <GeoProvider>
         <FirebaseClientProvider>
           <PageTransitionLoader />
@@ -40,6 +32,5 @@ export function Providers({
           <Toaster />
         </FirebaseClientProvider>
       </GeoProvider>
-    </I18nProvider>
   );
 }

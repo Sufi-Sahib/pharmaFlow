@@ -34,16 +34,13 @@ import {
   TooltipTrigger,
 } from '../ui/tooltip';
 import { PushNotificationManager } from '@/components/notifications/PushNotificationManager';
-import { useI18n } from '@/context/i18n-provider';
 import { usePathname, useRouter } from 'next/navigation';
-import { i18n } from '../../../i18n.config';
 import { useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useAuth } from '@/firebase';
 
 export function AppHeader() {
   const { status } = useGeo();
-  const { dict, lang } = useI18n();
   const pathName = usePathname();
   const router = useRouter();
   const { user, loading } = useUser();
@@ -55,43 +52,31 @@ export function AppHeader() {
     router.push('/login');
   }
 
-  const redirectedPathName = (locale: string) => {
-    if (!pathName) return '/';
-    const segments = pathName.split('/');
-    segments[1] = locale;
-    return segments.join('/');
-  };
-
-  const handleLanguageChange = (locale: string) => {
-    document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000`;
-    router.push(redirectedPathName(locale));
-  };
-
   const getStatusIcon = () => {
     switch (status) {
       case 'syncing':
         return {
           Icon: Loader2,
           className: 'animate-spin text-blue-500',
-          tooltip: dict.status_syncing,
+          tooltip: 'Syncing offline data...',
         };
       case 'offline':
         return {
           Icon: WifiOff,
           className: 'text-red-500',
-          tooltip: dict.status_offline,
+          tooltip: 'Offline. Actions are being queued.',
         };
       case 'error':
         return {
           Icon: WifiOff,
           className: 'text-red-500',
-          tooltip: dict.status_error,
+          tooltip: 'Syncing error. Please check connection.',
         };
       default:
         return {
           Icon: Wifi,
           className: 'text-green-500',
-          tooltip: dict.status_online,
+          tooltip: 'Online and synced.',
         };
     }
   };
@@ -107,7 +92,7 @@ export function AppHeader() {
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
       <SidebarTrigger className="h-6 w-6" />
       <div className="w-full flex-1">
-        <h1 className="font-headline text-lg font-semibold">{dict.header_title}</h1>
+        <h1 className="font-headline text-lg font-semibold">PharmaFlow</h1>
       </div>
 
       <TooltipProvider>
@@ -122,26 +107,6 @@ export function AppHeader() {
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon">
-            <Languages />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>{dict.language}</DropdownMenuLabel>
-          {i18n.locales.map(locale => (
-            <DropdownMenuItem
-              key={locale}
-              onClick={() => handleLanguageChange(locale)}
-              disabled={lang === locale}
-            >
-              {locale === 'en' ? 'English' : 'اردو'}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
 
       <PushNotificationManager />
 
