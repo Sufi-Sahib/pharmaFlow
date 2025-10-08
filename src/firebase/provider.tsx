@@ -1,3 +1,4 @@
+
 // @ts-nocheck
 'use client';
 import { FirebaseApp } from 'firebase/app';
@@ -92,6 +93,7 @@ export function useAuth() {
 // Define the shape of the client context value
 interface FirebaseClientContextValue {
   isFirebaseInitialized: boolean;
+  setIsFirebaseInitialized: (value: boolean) => void;
 }
 
 // Create the client context

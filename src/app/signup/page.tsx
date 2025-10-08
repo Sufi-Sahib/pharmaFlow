@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PharmaFlowLogo } from "@/components/icons";
 import Link from "next/link";
-import { FileText, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/firebase";
@@ -38,6 +38,7 @@ export default function SignupPage() {
 
     const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!auth) return;
         try {
             await createUserWithEmailAndPassword(auth, email, password);
             // In a real app, you would also save the other form data to Firestore here.

@@ -3,7 +3,7 @@
 'use client';
 import { ReactNode, useMemo } from 'react';
 import { firebaseConfig } from './config';
-import { initializeFirebase, FirebaseProvider } from '.';
+import { initializeFirebase, FirebaseProvider, useUser } from '.';
 import { useFirebaseClient } from './provider';
 import { UserProvider } from './auth/use-user';
 
@@ -18,6 +18,10 @@ export default function FirebaseClientProvider({
     useFirebaseClient();
 
   const { app, auth, firestore } = useMemo(() => {
+    // This check is to prevent Firebase from being initialized on the server.
+    if (typeof window === 'undefined') {
+      return { app: null, auth: null, firestore: null };
+    }
     const instances = initializeFirebase(firebaseConfig);
     if (!isFirebaseInitialized) {
       setIsFirebaseInitialized(true);

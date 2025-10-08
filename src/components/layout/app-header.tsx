@@ -50,6 +50,7 @@ export function AppHeader() {
   const auth = useAuth();
 
   const handleLogout = async () => {
+    if (!auth) return;
     await signOut(auth);
     router.push('/login');
   }
