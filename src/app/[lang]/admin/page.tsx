@@ -210,16 +210,14 @@ function SuperAdminDashboard() {
 
 export default function AdminPage() {
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen w-full">
-        <AppSidebar />
-        <SidebarInset>
-          <AppHeader />
-          <main className="p-4 lg:p-6">
-            <SuperAdminDashboard />
-          </main>
-        </SidebarInset>
-      </div>
-    </SidebarProvider>
+    <div className="flex min-h-screen w-full">
+      <AppSidebar />
+      <SidebarInset>
+        <AppHeader />
+        <main className="p-4 lg:p-6">
+          <SuperAdminDashboard />
+        </main>
+      </SidebarInset>
+    </div>
   );
 }

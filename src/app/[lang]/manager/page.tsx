@@ -1350,16 +1350,14 @@ function AdminDashboard() {
 
 export default function ManagerPage() {
   return (
-    <SidebarProvider>
-      <div className="flex min-h-screen w-full">
-        <AppSidebar />
-        <SidebarInset>
-          <AppHeader />
-          <main className="flex-1 overflow-y-auto p-4 lg:p-6">
-            <AdminDashboard />
-          </main>
-        </SidebarInset>
-      </div>
-    </SidebarProvider>
+    <div className="flex min-h-screen w-full">
+      <AppSidebar />
+      <SidebarInset>
+        <AppHeader />
+        <main className="flex-1 overflow-y-auto p-4 lg:p-6">
+          <AdminDashboard />
+        </main>
+      </SidebarInset>
+    </div>
   );
 }
