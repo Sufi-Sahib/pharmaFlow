@@ -7,6 +7,8 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarProvider,
+  SidebarInset,
 } from '@/components/ui/sidebar';
 import {
   Home,
@@ -24,7 +26,7 @@ import {
 } from 'lucide-react';
 import { PharmaFlowLogo } from '@/components/icons';
 
-export function AppSidebar() {
+function SidebarComponent() {
   return (
     <Sidebar variant="inset" collapsible="icon">
       <SidebarHeader>
@@ -119,4 +121,12 @@ export function AppSidebar() {
       </SidebarContent>
     </Sidebar>
   );
+}
+
+export function AppSidebar() {
+  return (
+    <SidebarProvider>
+      <SidebarComponent />
+    </SidebarProvider>
+  )
 }

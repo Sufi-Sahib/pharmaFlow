@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import { SidebarInset } from "@/components/ui/sidebar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -210,7 +210,7 @@ function SuperAdminDashboard() {
 
 export default function AdminPage() {
   return (
-    <SidebarProvider>
+    <>
       <AppSidebar />
       <SidebarInset>
         <AppHeader />
@@ -218,6 +218,6 @@ export default function AdminPage() {
           <SuperAdminDashboard />
         </main>
       </SidebarInset>
-    </SidebarProvider>
+    </>
   );
 }
