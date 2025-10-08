@@ -3,6 +3,8 @@ import './globals.css';
 import { Providers } from '@/components/layout/providers';
 import { i18n } from '../../i18n.config';
 import { getDictionary } from '@/lib/get-dictionary';
+import FirebaseClientProvider from '@/firebase/client-provider';
+import { FirebaseClientProvider as FirebaseProvider } from '@/firebase/provider';
 
 export async function generateStaticParams() {
   return i18n.locales.map(locale => ({ lang: locale }));
@@ -51,7 +53,9 @@ export default async function RootLayout({
       </head>
       <body className="font-body antialiased">
         <Providers lang={params.lang} dictionary={dictionary}>
-          {children}
+          <FirebaseProvider>
+            <FirebaseClientProvider>{children}</FirebaseClientProvider>
+          </FirebaseProvider>
         </Providers>
       </body>
     </html>
