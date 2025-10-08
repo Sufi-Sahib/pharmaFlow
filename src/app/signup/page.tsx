@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,18 +17,42 @@ import Link from "next/link";
 import { FileText, Upload } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/firebase";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 
 export default function SignupPage() {
     const { toast } = useToast();
     const router = useRouter();
+    const auth = useAuth();
 
-    const handleSignup = (e: React.FormEvent) => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [companyName, setCompanyName] = useState("");
+    const [ownerName, setOwnerName] = useState("");
+    const [drugLicense, setDrugLicense] = useState("");
+    const [ntnNumber, setNtnNumber] = useState("");
+    const [address, setAddress] = useState("");
+    const [contactPerson, setContactPerson] = useState("");
+    const [contactPhone, setContactPhone] = useState("");
+
+
+    const handleSignup = async (e: React.FormEvent) => {
         e.preventDefault();
-        toast({
-            title: "Signup Request Submitted",
-            description: "Your registration is under review. You will be notified upon approval."
-        });
-        router.push('/login');
+        try {
+            await createUserWithEmailAndPassword(auth, email, password);
+            // In a real app, you would also save the other form data to Firestore here.
+            toast({
+                title: "Signup Request Submitted",
+                description: "Your registration is under review. You will be notified upon approval."
+            });
+            router.push('/login');
+        } catch (error: any) {
+             toast({
+                variant: "destructive",
+                title: "Signup Failed",
+                description: error.message,
+            });
+        }
     }
 
   return (
@@ -44,39 +69,39 @@ export default function SignupPage() {
           <form onSubmit={handleSignup} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="grid gap-2">
               <Label htmlFor="company-name">Company Name</Label>
-              <Input id="company-name" placeholder="Your Company Inc." required />
+              <Input id="company-name" placeholder="Your Company Inc." required value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
             </div>
              <div className="grid gap-2">
               <Label htmlFor="owner-name">Owner Name</Label>
-              <Input id="owner-name" placeholder="Ali Khan" required />
+              <Input id="owner-name" placeholder="Ali Khan" required value={ownerName} onChange={(e) => setOwnerName(e.target.value)} />
             </div>
              <div className="grid gap-2">
               <Label htmlFor="drug-license">Drug License Number</Label>
-              <Input id="drug-license" placeholder="DL-12345-XYZ" required />
+              <Input id="drug-license" placeholder="DL-12345-XYZ" required value={drugLicense} onChange={(e) => setDrugLicense(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="ntn-number">NTN Number</Label>
-              <Input id="ntn-number" placeholder="9876543-2" required />
+              <Input id="ntn-number" placeholder="9876543-2" required value={ntnNumber} onChange={(e) => setNtnNumber(e.target.value)} />
             </div>
              <div className="md:col-span-2 grid gap-2">
               <Label htmlFor="address">Registered Address</Label>
-              <Input id="address" placeholder="123 Commercial Area, Faisalabad" required />
+              <Input id="address" placeholder="123 Commercial Area, Faisalabad" required value={address} onChange={(e) => setAddress(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="contact-person">Contact Person</Label>
-              <Input id="contact-person" placeholder="Asif Iqbal" required />
+              <Input id="contact-person" placeholder="Asif Iqbal" required value={contactPerson} onChange={(e) => setContactPerson(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="contact-phone">Contact Phone</Label>
-              <Input id="contact-phone" type="tel" placeholder="+92 300 1234567" required />
+              <Input id="contact-phone" type="tel" placeholder="+92 300 1234567" required value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
             </div>
              <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required />
+              <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" required />
+              <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
 
             <div className="md:col-span-2 grid md:grid-cols-2 gap-4">

@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -36,12 +37,22 @@ import { PushNotificationManager } from '@/components/notifications/PushNotifica
 import { useI18n } from '@/context/i18n-provider';
 import { usePathname, useRouter } from 'next/navigation';
 import { i18n } from '../../../i18n.config';
+import { useUser } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { useAuth } from '@/firebase';
 
 export function AppHeader() {
   const { status } = useGeo();
   const { dict, lang } = useI18n();
   const pathName = usePathname();
   const router = useRouter();
+  const { user, loading } = useUser();
+  const auth = useAuth();
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push('/login');
+  }
 
   const redirectedPathName = (locale: string) => {
     if (!pathName) return '/';
@@ -85,6 +96,11 @@ export function AppHeader() {
   };
 
   const { Icon, className, tooltip } = getStatusIcon();
+
+  const getInitials = (email: string | null | undefined) => {
+    if (!email) return "U";
+    return email.substring(0, 2).toUpperCase();
+  }
 
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
@@ -132,23 +148,33 @@ export function AppHeader() {
         <DropdownMenuTrigger asChild>
           <Button variant="secondary" size="icon" className="rounded-full">
             <Avatar>
-              <AvatarImage
-                src="https://picsum.photos/seed/superadmin/100/100"
-                alt="Super Admin"
+              {user && <AvatarImage
+                src={user.photoURL || "https://picsum.photos/seed/user/100/100"}
+                alt={user.displayName || "User"}
                 data-ai-hint="person portrait"
-              />
-              <AvatarFallback>SA</AvatarFallback>
+              />}
+              <AvatarFallback>{loading ? <Loader2 className="animate-spin" /> : getInitials(user?.email)}</AvatarFallback>
             </Avatar>
             <span className="sr-only">Toggle user menu</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>{dict.user_menu_super_admin}</DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>{dict.user_menu_settings}</DropdownMenuItem>
-          <DropdownMenuItem>{dict.user_menu_support}</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>{dict.user_menu_logout}</DropdownMenuItem>
+          {user ? (
+            <>
+              <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Settings</DropdownMenuItem>
+              <DropdownMenuItem>Support</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
+            </>
+          ) : (
+             <>
+              <DropdownMenuItem onClick={() => router.push('/login')}>Login</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => router.push('/signup')}>Sign Up</DropdownMenuItem>
+            </>
+          )}
+
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

@@ -1,9 +1,11 @@
+
 // @ts-nocheck
 'use client';
 import { ReactNode, useMemo } from 'react';
 import { firebaseConfig } from './config';
 import { initializeFirebase, FirebaseProvider } from '.';
 import { useFirebaseClient } from './provider';
+import { UserProvider } from './auth/use-user';
 
 interface FirebaseClientProviderProps {
   children: ReactNode;
@@ -25,7 +27,7 @@ export default function FirebaseClientProvider({
 
   return (
     <FirebaseProvider app={app} auth={auth} firestore={firestore}>
-      {children}
+      <UserProvider>{children}</UserProvider>
     </FirebaseProvider>
   );
 }

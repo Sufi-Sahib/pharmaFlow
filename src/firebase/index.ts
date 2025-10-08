@@ -1,3 +1,4 @@
+
 // @ts-nocheck
 'use client';
 import { getAnalytics } from 'firebase/analytics';
@@ -24,6 +25,7 @@ import {
   useFirestore,
   useAuth,
 } from './provider';
+import { useUser } from './auth/use-user';
 
 export function initializeFirebase(
   config: Record<string, any>
@@ -78,4 +80,5 @@ export {
   useFirebaseApp,
   useFirestore,
   useAuth,
+  useUser,
 };
