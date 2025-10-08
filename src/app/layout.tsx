@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Providers } from '@/components/layout/providers';
-import { I18nProvider } from '@/context/i18n-provider';
-import { getDictionary } from '@/get-dictionary';
-import { i18n, type Locale } from '@/i18n-config';
-
 
 export const metadata: Metadata = {
   title: 'PharmaFlow',
