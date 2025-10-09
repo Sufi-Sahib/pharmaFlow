@@ -31,10 +31,7 @@ function AppSidebar() {
       <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <PharmaEasyLogo className="w-8 h-8 text-primary" />
-            <span className="font-headline text-xl font-semibold text-primary">
-              PharmaEasy (v.1)
-            </span>
+            <PharmaEasyLogo />
           </div>
         </SidebarHeader>
         <SidebarContent>
