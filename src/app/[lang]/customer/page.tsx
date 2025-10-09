@@ -1,4 +1,5 @@
 
+
 "use client";
 import { AppHeader } from "@/components/layout/app-header";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
@@ -364,6 +365,7 @@ function B2BPortal() {
     const [activeCategory, setActiveCategory] = useState('All');
     const [showInStock, setShowInStock] = useState(false);
     const [detailedInvoiceId, setDetailedInvoiceId] = useState<string | null>(null);
+    const { toast } = useToast();
 
     const filteredProducts = useMemo(() => {
         return allProducts.filter(p => {
@@ -494,7 +496,32 @@ function B2BPortal() {
                                     <p className="text-sm font-semibold text-amber-800">Counter-Offer: PKR 1925.00</p>
                                     <div className="flex gap-2 mt-2">
                                         <Button size="sm" className="w-full">Accept</Button>
-                                        <Button size="sm" variant="destructive" className="w-full">Reject</Button>
+                                        <Dialog>
+                                            <DialogTrigger asChild>
+                                                <Button size="sm" variant="outline" className="w-full">Counter</Button>
+                                            </DialogTrigger>
+                                            <DialogContent>
+                                                <DialogHeader>
+                                                    <DialogTitle>Make a Counter-Offer</DialogTitle>
+                                                    <DialogDescription>
+                                                        Admin has offered PKR 1925.00. Propose a new price.
+                                                    </DialogDescription>
+                                                </DialogHeader>
+                                                <div className="space-y-4 py-4">
+                                                    <div className="space-y-2">
+                                                        <Label htmlFor="counter-price">Your New Price</Label>
+                                                        <Input id="counter-price" type="number" placeholder="e.g. 1900.00" />
+                                                    </div>
+                                                    <div className="space-y-2">
+                                                        <Label htmlFor="counter-quantity">Quantity</Label>
+                                                        <Input id="counter-quantity" type="number" defaultValue={sampleBid.quantity} />
+                                                    </div>
+                                                </div>
+                                                <DialogFooter>
+                                                    <Button onClick={() => toast({title: "Counter-offer Submitted"})}>Submit Counter-Offer</Button>
+                                                </DialogFooter>
+                                            </DialogContent>
+                                        </Dialog>
                                     </div>
                                 </div>
                             )}
