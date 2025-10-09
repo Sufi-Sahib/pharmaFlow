@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import {
   Card,
@@ -5,12 +6,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 import { activeDeliveries } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { PackageCheck, Truck, AlertTriangle } from "lucide-react";
+import { PackageCheck, Truck, AlertTriangle, Clock } from "lucide-react";
 
 export function ActiveDeliveries() {
   const statusIcons = {
@@ -41,45 +43,48 @@ export function ActiveDeliveries() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {activeDeliveries.map((delivery) => (
-            <div
+            <Card
               key={delivery.id}
-              className="p-3 rounded-lg border bg-card flex flex-col gap-3"
+              className="flex flex-col"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-sm">{delivery.orderId}</span>
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  {statusIcons[delivery.status]}
-                  <span>{delivery.status}</span>
+              <CardHeader className="pb-2">
+                 <div className="flex items-center justify-between">
+                    <CardTitle className="text-base">{delivery.orderId}</CardTitle>
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                      {statusIcons[delivery.status]}
+                      <span>{delivery.status}</span>
+                    </div>
                 </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Avatar className="h-8 w-8">
-                  <AvatarImage src={delivery.driver.avatarUrl} data-ai-hint="person portrait" />
-                  <AvatarFallback>
-                    {delivery.driver.name.substring(0, 2)}
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <p className="text-sm font-medium">
-                    {delivery.driver.name}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Updated {delivery.lastUpdate}
-                  </p>
+                 <CardDescription className="flex items-center gap-2 pt-2">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={delivery.driver.avatarUrl} data-ai-hint="person portrait" />
+                      <AvatarFallback>
+                        {delivery.driver.name.substring(0, 2)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span>{delivery.driver.name}</span>
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <Progress
+                  value={delivery.progress}
+                  className={cn(
+                    "h-2",
+                    delivery.status === "Delivered" &&
+                      "[&>div]:bg-green-500",
+                    delivery.status === "On the way" &&
+                      "[&>div]:bg-orange-500",
+                    delivery.status === "Delayed" && "[&>div]:bg-red-500"
+                  )}
+                />
+              </CardContent>
+              <CardFooter className="pt-2 pb-3">
+                <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <Clock className="h-3 w-3" />
+                    <span>Last update: {delivery.lastUpdate}</span>
                 </div>
-              </div>
-              <Progress
-                value={delivery.progress}
-                className={cn(
-                  "h-2",
-                  delivery.status === "Delivered" &&
-                    "[&>div]:bg-green-500",
-                  delivery.status === "On the way" &&
-                    "[&>div]:bg-orange-500",
-                  delivery.status === "Delayed" && "[&>div]:bg-red-500"
-                )}
-              />
-            </div>
+              </CardFooter>
+            </Card>
           ))}
         </div>
       </CardContent>
