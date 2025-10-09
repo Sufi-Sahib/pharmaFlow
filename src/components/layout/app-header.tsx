@@ -92,7 +92,7 @@ export function AppHeader() {
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
       <SidebarTrigger className="h-6 w-6" />
       <div className="w-full flex-1">
-        <h1 className="font-headline text-lg font-semibold">PharmaFlow</h1>
+        <h1 className="font-headline text-lg font-semibold">PharmaEasy (v.1)</h1>
       </div>
 
       <TooltipProvider>

@@ -25,7 +25,7 @@ export default function Home() {
         <Card>
             <CardHeader className="flex-row items-center justify-between">
                 <div>
-                    <CardTitle className="font-headline">Welcome to PharmaFlow</CardTitle>
+                    <CardTitle className="font-headline">Welcome to PharmaEasy (v.1)</CardTitle>
                     <CardDescription>
                         This is a multi-role application. Select a dashboard to view or sign in.
                     </CardDescription>

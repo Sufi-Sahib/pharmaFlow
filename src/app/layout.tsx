@@ -3,8 +3,8 @@ import './globals.css';
 import { Providers } from '@/components/layout/providers';
 
 export const metadata: Metadata = {
-  title: 'PharmaFlow',
-  description: 'PharmaFlow MVP by Firebase Studio',
+  title: 'PharmaEasy (v.1)',
+  description: 'PharmaEasy (v.1) MVP by Firebase Studio',
   manifest: '/manifest.json',
 };
 

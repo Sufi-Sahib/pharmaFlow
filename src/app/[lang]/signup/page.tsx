@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PharmaFlowLogo } from "@/components/icons";
+import { PharmaEasyLogo } from "@/components/icons";
 import Link from "next/link";
 import { Upload } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -60,7 +60,7 @@ export default function SignupPage() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40 py-12">
       <Card className="mx-auto w-full max-w-2xl">
         <CardHeader className="text-center">
-            <PharmaFlowLogo className="mx-auto h-12 w-12 text-primary" />
+            <PharmaEasyLogo className="mx-auto h-12 w-12 text-primary" />
             <CardTitle className="text-2xl font-headline mt-4">Create a Distributor Account</CardTitle>
             <CardDescription>
                 Fill out the form below to register. Your account will be activated after Super Admin approval.

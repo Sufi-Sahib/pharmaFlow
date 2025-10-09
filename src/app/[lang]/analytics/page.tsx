@@ -98,7 +98,7 @@ function SuperAdminAnalyticsDashboard() {
             <div className="flex justify-between items-start">
                 <div>
                     <h1 className="text-3xl font-bold font-headline">Platform Analytics</h1>
-                    <p className="text-muted-foreground">High-level overview of the entire PharmaFlow network.</p>
+                    <p className="text-muted-foreground">High-level overview of the entire PharmaEasy (v.1) network.</p>
                 </div>
                  <div className="flex items-center gap-2">
                     <Button variant={timeFrame === '7d' ? 'secondary' : 'outline'} onClick={() => setTimeFrame('7d')}>Last 7 Days</Button>

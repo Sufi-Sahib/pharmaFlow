@@ -24,16 +24,16 @@ import {
   Wallet,
   FileClock,
 } from 'lucide-react';
-import { PharmaFlowLogo } from '@/components/icons';
+import { PharmaEasyLogo } from '@/components/icons';
 
 function AppSidebar() {
   return (
       <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
           <div className="flex items-center gap-2 p-2">
-            <PharmaFlowLogo className="w-8 h-8 text-primary" />
+            <PharmaEasyLogo className="w-8 h-8 text-primary" />
             <span className="font-headline text-xl font-semibold text-primary">
-              PharmaFlow
+              PharmaEasy (v.1)
             </span>
           </div>
         </SidebarHeader>

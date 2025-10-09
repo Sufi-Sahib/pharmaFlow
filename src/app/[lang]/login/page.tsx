@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PharmaFlowLogo } from "@/components/icons";
+import { PharmaEasyLogo } from "@/components/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/firebase";
@@ -49,7 +49,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-muted/40">
       <Card className="mx-auto w-full max-w-sm">
         <CardHeader className="text-center">
-            <PharmaFlowLogo className="mx-auto h-12 w-12 text-primary" />
+            <PharmaEasyLogo className="mx-auto h-12 w-12 text-primary" />
             <CardTitle className="text-2xl font-headline mt-4">Welcome Back</CardTitle>
             <CardDescription>
                 Enter your email below to login to your account
