@@ -244,13 +244,12 @@ function AdminAnalyticsDashboard() {
 
 export default function AnalyticsPage() {
   // In a real app, user role would come from an auth context.
-  const userRole = "Super Admin"; 
+  const userRole: string = "Super Admin";
 
   const renderDashboard = () => {
       switch (userRole) {
           case "Super Admin":
               return <SuperAdminAnalyticsDashboard />;
-          case "Admin":
           case "Manager":
               return <AdminAnalyticsDashboard />;
           default:

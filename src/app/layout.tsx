@@ -1,6 +1,27 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter, PT_Sans, Noto_Nastaliq_Urdu } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/layout/providers';
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const ptSans = PT_Sans({
+  weight: ['400', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-pt-sans',
+});
+
+const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
+  weight: ['400', '700'],
+  subsets: ['arabic'],
+  display: 'swap',
+  variable: '--font-noto-nastaliq-urdu',
+});
 
 export const metadata: Metadata = {
   title: 'PharmaEasy (v.1)',
@@ -21,22 +42,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html>
+    <html lang="en" className={`${inter.variable} ${ptSans.variable} ${notoNastaliqUrdu.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Sans:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="apple-touch-icon" href="/icon-192x192.png"></link>
       </head>
       <body className="font-body antialiased">

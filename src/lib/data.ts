@@ -301,7 +301,7 @@ export const mockInvoices: Invoice[] = [
     { id: "ORD-9865", date: "2023-08-15", dueDate: "2023-09-14", amount: 720000.00, status: "Paid" },
 ];
 
-export const areaOrders = {
+export const areaOrders: Record<string, Order[]> = {
     "Faisalabad": [
         { id: "ORD-9872", customer: "Ali Clinic", booker: "Ali Khan", amount: 450000.00, status: "Delivered", items: [] },
         { id: "ORD-9871", customer: "National Hospital", booker: "Fatima Ahmed", amount: 1250000.00, status: "Shipped", items: [] },
@@ -314,7 +314,7 @@ export const areaOrders = {
     ]
 }
 
-export const customerOrders = {
+export const customerOrders: Record<string, Order[]> = {
     "Ali Clinic": [
         { id: "ORD-9872", customer: "Ali Clinic", booker: "Ali Khan", amount: 450000.00, status: "Delivered", items: [] },
         { id: "ORD-9865", customer: "Ali Clinic", booker: "Ali Khan", amount: 320000.00, status: "Delivered", items: [] },
@@ -324,7 +324,7 @@ export const customerOrders = {
     ]
 }
 
-export const bookerOrders = {
+export const bookerOrders: Record<string, Order[]> = {
     "Ali Khan": [
         { id: "ORD-9872", customer: "Ali Clinic", booker: "Ali Khan", amount: 450000.00, status: "Delivered", items: [] },
         { id: "ORD-9870", customer: "Lahore General", booker: "Ali Khan", amount: 820000.00, status: "Processing", items: [] },

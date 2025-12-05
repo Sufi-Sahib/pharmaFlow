@@ -78,7 +78,7 @@ function AuditHistoryScreen() {
 
 export default function AuditsPage() {
   // In a real app, you would get the user's role and check permissions
-  const userRole = "Manager"; // or "Super Admin"
+  const userRole: string = "Manager"; // or "Super Admin"
 
   if (userRole !== "Super Admin" && userRole !== "Manager") {
     return (

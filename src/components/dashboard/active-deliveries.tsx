@@ -20,6 +20,7 @@ export function ActiveDeliveries() {
     "On the way": <Truck className="h-4 w-4 text-orange-500" />,
     Delivered: <PackageCheck className="h-4 w-4 text-green-500" />,
     Delayed: <AlertTriangle className="h-4 w-4 text-red-500" />,
+    Pending: <Clock className="h-4 w-4 text-yellow-500" />,
   };
 
   return (
